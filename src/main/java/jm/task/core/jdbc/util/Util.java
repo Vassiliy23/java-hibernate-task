@@ -1,8 +1,13 @@
 package jm.task.core.jdbc.util;
 
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+import jm.task.core.jdbc.model.User;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+
 
 public class Util {
 
@@ -21,5 +26,20 @@ public class Util {
             e.printStackTrace();
         }
         return connection;
+    }
+
+    private static SessionFactory sessionFactory;
+    public static SessionFactory getSessionFactory() {
+        Configuration configuration = new Configuration();
+        configuration.setProperty("hibernate.connection.driver_class", DB_DRIVER);
+        configuration.setProperty("hibernate.connection.url", DB_URL);
+        configuration.setProperty("hibernate.connection.username", DB_USERNAME);
+        configuration.setProperty("hibernate.connection.password", DB_PASSWORD);
+
+        configuration.addAnnotatedClass(User.class);
+         if (sessionFactory == null) {
+             sessionFactory = configuration.buildSessionFactory();
+         }
+        return sessionFactory;
     }
 }
